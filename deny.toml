@@ -1,0 +1,67 @@
+# cargo-deny policy for the RADIS workspace.
+#
+# Run `cargo deny check` (or `cargo deny check advisories` / `licenses` /
+# `bans` / `sources` individually) from the repo root.
+
+[graph]
+all-features = false
+no-default-features = false
+
+[output]
+feature-depth = 1
+
+# ---------------------------------------------------------------------------
+# advisories — RUSTSEC database checks
+# ---------------------------------------------------------------------------
+[advisories]
+# This component does not depend on Pingora; no Pingora advisory exceptions apply.
+ignore = []
+
+# ---------------------------------------------------------------------------
+# licenses — allowlist covering the actual workspace dependency graph
+# ---------------------------------------------------------------------------
+[licenses]
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.8
+
+# libFuzzer carries NCSA in addition to its MIT/Apache license.
+# This exception is limited to the fuzz-only dependency.
+[[licenses.exceptions]]
+name = "libfuzzer-sys"
+allow = ["NCSA"]
+
+[licenses.private]
+ignore = false
+
+# ---------------------------------------------------------------------------
+# bans — duplicate-version and banned-crate policy
+# ---------------------------------------------------------------------------
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
+allow-workspace = false
+
+# ---------------------------------------------------------------------------
+# sources — only the crates.io registry is expected
+# ---------------------------------------------------------------------------
+[sources]
+unknown-registry = "warn"
+unknown-git = "warn"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[sources.allow-org]
+github = []
+gitlab = []
+bitbucket = []

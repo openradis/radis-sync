@@ -1,0 +1,23 @@
+[package]
+name = "radis-sync-fuzz"
+version = "0.0.0"
+publish = false
+license = "MIT OR Apache-2.0"
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+radis-sync = { path = ".." }
+
+[[bin]]
+name = "configuration"
+path = "fuzz_targets/configuration.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
+members = ["."]

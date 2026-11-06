@@ -1,0 +1,11 @@
+[listen]
+address = "127.0.0.1:8081"
+
+[auth]
+token_env = "SYNC_TOKEN"
+invalidate_origins = ["https://shop.example"]
+
+[[edge]]
+name = "local"
+url = "http://127.0.0.1:8080"
+token_env = "EDGE_TOKEN"
