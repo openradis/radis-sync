@@ -7,19 +7,15 @@ smallest one on purpose. It answers exactly one question a single
 `radis-edge` cannot answer for itself: *"I have several edges, and one
 invalidation needs to reach every one of them."*
 
-## Building before the crates are published
+## Build from source
 
-`radis-http` is an ordinary crates.io version dependency in this standalone
-mirror. Until v0.1 is published, point Cargo at a sibling `radis` checkout
-without changing the committed manifest:
+This checkout resolves [radis-http 0.1.0](https://crates.io/crates/radis-http/0.1.0)
+from crates.io. The committed lockfile records the complete dependency graph.
 
 ```sh
-cargo test \
-  --config 'patch.crates-io.radis-http.path="/path/to/radis/crates/radis-http"'
+cargo build --release --locked
+cargo test --locked
 ```
-
-Phase C replaces this development override with the published graph,
-commits the final `Cargo.lock`, and enables the locked CI jobs.
 
 ```
 Producer                     radis-sync                    each Edge
